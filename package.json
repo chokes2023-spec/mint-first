@@ -1,38 +1,37 @@
-     1|{
-     2|	"name": "jam-app",
-     3|	"version": "0.1.0",
-     4|	"private": true,
-     5|	"type": "module",
-     6|	"scripts": {
-     7|		"predev": "node scripts/migrate-if-db.mjs",
-     8|		"dev": "next dev --turbopack",
-     9|		"build": "tsc --noEmit && next build",
-    10|		"start": "next start",
-    11|		"lint": "eslint . --config eslint.config.mjs",
-    12|		"migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.jsonc",
-    13|		"migrate:prod": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc",
-    14|		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview --config wrangler.jsonc",
-    15|		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --config wrangler.jsonc",
-    16|		"cf-typegen": "wrangler types --config wrangler.jsonc --include-runtime false"
-    17|	},
-    18|	"dependencies": {
-    19|		"@tanstack/react-query": "5.90.20",
-    20|		"next": "16.1.6",
-    21|		"react": "19.2.3",
-    22|		"react-dom": "19.2.3"
-    23|	},
-    24|	"devDependencies": {
-    25|		"@cloudflare/workers-types": "4.20260317.1",
-    26|		"@opennextjs/cloudflare": "1.16.5",
-    27|		"@tailwindcss/postcss": "^4.2.2",
-    28|		"@types/react": "19.2.3",
-    29|		"@types/react-dom": "19.2.3",
-    30|		"eslint": "9.39.2",
-    31|		"eslint-config-next": "16.1.6",
-    32|		"postcss": "8.5.3",
-    33|		"tailwindcss": "^4.2.2",
-    34|		"typescript": "5.8.3",
-    35|		"wrangler": "4.77.0"
-    36|	}
-    37|}
-    38|
+{
+  "name": "jam-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/migrate-if-db.mjs",
+    "dev": "next dev --turbopack",
+    "build": "tsc --noEmit && next build",
+    "start": "next start",
+    "lint": "eslint . --config eslint.config.mjs",
+    "migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.jsonc",
+    "migrate:prod": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview --config wrangler.jsonc",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --config wrangler.jsonc",
+    "cf-typegen": "wrangler types --config wrangler.jsonc --include-runtime false"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.90.20",
+    "next": "15.3.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260317.1",
+    "@opennextjs/cloudflare": "1.16.5",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/react": "19.2.3",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.1.6",
+    "postcss": "8.5.3",
+    "tailwindcss": "^4.2.2",
+    "typescript": "5.8.3",
+    "wrangler": "4.77.0"
+  }
+}
