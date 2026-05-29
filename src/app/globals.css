@@ -1,0 +1,146 @@
+     1|/* Tailwind v4 - config lives here only. There is no tailwind.config.js. */
+     2|@import "tailwindcss";
+     3|
+     4|:root {
+     5|	color-scheme: dark;
+     6|	--background: 0 0% 4%;
+     7|	--foreground: 0 0% 95%;
+     8|	--card: 0 0% 7%;
+     9|	--card-foreground: 0 0% 95%;
+    10|	--primary: 217 91% 60%;
+    11|	--primary-foreground: 0 0% 4%;
+    12|	--secondary: 270 60% 55%;
+    13|	--secondary-foreground: 0 0% 95%;
+    14|	--muted: 0 0% 12%;
+    15|	--muted-foreground: 0 0% 50%;
+    16|	--accent: 217 91% 60%;
+    17|	--accent-foreground: 0 0% 4%;
+    18|	--destructive: 0 70% 50%;
+    19|	--destructive-foreground: 0 0% 98%;
+    20|	--border: 0 0% 15%;
+    21|	--input: 0 0% 10%;
+    22|	--ring: 217 91% 60%;
+    23|	--radius: 0.75rem;
+    24|	--neon: #3b82f6;
+    25|	--neon-purple: #a855f7;
+    26|}
+    27|
+    28|@theme {
+    29|	--color-background: hsl(var(--background));
+    30|	--color-foreground: hsl(var(--foreground));
+    31|	--color-card: hsl(var(--card));
+    32|	--color-card-foreground: hsl(var(--card-foreground));
+    33|	--color-primary: hsl(var(--primary));
+    34|	--color-primary-foreground: hsl(var(--primary-foreground));
+    35|	--color-secondary: hsl(var(--secondary));
+    36|	--color-secondary-foreground: hsl(var(--secondary-foreground));
+    37|	--color-muted: hsl(var(--muted));
+    38|	--color-muted-foreground: hsl(var(--muted-foreground));
+    39|	--color-accent: hsl(var(--accent));
+    40|	--color-accent-foreground: hsl(var(--accent-foreground));
+    41|	--color-destructive: hsl(var(--destructive));
+    42|	--color-destructive-foreground: hsl(var(--destructive-foreground));
+    43|	--color-border: hsl(var(--border));
+    44|	--color-input: hsl(var(--input));
+    45|	--color-ring: hsl(var(--ring));
+    46|	--radius-sm: calc(var(--radius) - 2px);
+    47|	--radius-md: var(--radius);
+    48|	--radius-lg: calc(var(--radius) + 2px);
+    49|	--font-sans: ui-sans-serif, system-ui, sans-serif;
+    50|	--font-mono: ui-monospace, SFMono-Regular, monospace;
+    51|}
+    52|
+    53|@layer base {
+    54|	* {
+    55|		box-sizing: border-box;
+    56|	}
+    57|
+    58|	html {
+    59|		font-family: var(--font-sans);
+    60|	}
+    61|
+    62|	body {
+    63|		margin: 0;
+    64|		background-color: var(--color-background);
+    65|		color: var(--color-foreground);
+    66|		-webkit-font-smoothing: antialiased;
+    67|		-moz-osx-font-smoothing: grayscale;
+    68|	}
+    69|
+    70|	a {
+    71|		color: inherit;
+    72|		text-decoration: none;
+    73|	}
+    74|
+    75|	input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    76|		filter: invert(1);
+    77|		opacity: 0.5;
+    78|		cursor: pointer;
+    79|	}
+    80|
+    81|	input[type="datetime-local"] {
+    82|		color-scheme: dark;
+    83|	}
+    84|}
+    85|
+    86|@layer utilities {
+    87|	.neon-glow {
+    88|		box-shadow: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59, 130, 246, 0.15);
+    89|	}
+    90|	.neon-glow-purple {
+    91|		box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
+    92|	}
+    93|	.neon-text {
+    94|		color: var(--neon);
+    95|		text-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    96|	}
+    97|	.neon-border {
+    98|		border-color: var(--neon);
+    99|		box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+   100|	}
+   101|	.grid-bg {
+   102|		background-image: 
+   103|			linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+   104|			linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+   105|		background-size: 40px 40px;
+   106|	}
+   107|	.card-hover {
+   108|		transition: border-color 0.2s, box-shadow 0.2s;
+   109|	}
+   110|	.card-hover:hover {
+   111|		border-color: rgba(59, 130, 246, 0.35);
+   112|		box-shadow: 0 0 20px rgba(59, 130, 246, 0.08);
+   113|	}
+   114|	.input-field {
+   115|		width: 100%;
+   116|		padding: 0.625rem 0.875rem;
+   117|		border-radius: 0.75rem;
+   118|		border: 1px solid hsl(var(--border));
+   119|		background-color: hsl(var(--input));
+   120|		color: hsl(var(--foreground));
+   121|		font-size: 0.875rem;
+   122|		outline: none;
+   123|		transition: border-color 0.15s;
+   124|	}
+   125|	.input-field:focus {
+   126|		border-color: rgba(59, 130, 246, 0.6);
+   127|		box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+   128|	}
+   129|	.input-field option {
+   130|		background-color: hsl(var(--card));
+   131|	}
+   132|	.animate-in {
+   133|		animation: fadeSlideIn 0.2s ease-out;
+   134|	}
+   135|	@keyframes fadeSlideIn {
+   136|		from {
+   137|			opacity: 0;
+   138|			transform: translateY(8px) scale(0.98);
+   139|		}
+   140|		to {
+   141|			opacity: 1;
+   142|			transform: translateY(0) scale(1);
+   143|		}
+   144|	}
+   145|}
+   146|
